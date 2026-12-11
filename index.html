@@ -3,480 +3,270 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Лучший мод №1 — Генератор</title>
+<title>Лучший мод номер 2</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#0f0f1a;color:#eee;display:flex;flex-direction:column;align-items:center;min-height:100vh;padding:20px;text-align:center}
-h1{font-size:2.2em;margin:20px 0 8px;background:linear-gradient(135deg,#a855f7,#6366f1,#ec4899);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.ver{color:#666;font-size:.85em;margin-bottom:18px}
-.desc{color:#aaa;max-width:560px;line-height:1.7;margin-bottom:22px;font-size:.95em}
-.features{text-align:left;background:#16213e;padding:22px 28px;border-radius:14px;margin-bottom:28px;max-width:560px;font-size:.88em;line-height:2}
-.features li{margin-left:18px;color:#ccc}
-.features strong{color:#a855f7}
-button{background:linear-gradient(135deg,#a855f7,#6366f1);color:#fff;border:none;padding:20px 48px;font-size:1.3em;border-radius:14px;cursor:pointer;transition:all .2s;font-weight:700;letter-spacing:.5px}
-button:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(168,85,247,.45)}
-button:active{transform:translateY(0)}
-#status{margin-top:18px;font-size:.95em;min-height:1.5em;max-width:500px}
-.ok{color:#4ade80}.err{color:#f87171}.warn{color:#fbbf24}
-.note{color:#555;font-size:.78em;margin-top:30px;max-width:500px;line-height:1.6}
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:system-ui,sans-serif;background:#0f0f1a;color:#eee;display:flex;flex-direction:column;align-items:center;min-height:100vh;padding:20px;text-align:center}h1{font-size:2em;margin:16px 0 6px;background:linear-gradient(135deg,#a855f7,#ec4899);-webkit-background-clip:text;-webkit-text-fill-color:transparent}.v{color:#666;font-size:.82em;margin-bottom:14px}.d{color:#aaa;max-width:520px;line-height:1.6;margin-bottom:18px;font-size:.9em}ul{text-align:left;background:#16213e;padding:18px 24px;border-radius:12px;margin-bottom:22px;max-width:520px;font-size:.84em;line-height:1.9}li{margin-left:16px;color:#ccc}strong{color:#a855f7}button{background:linear-gradient(135deg,#a855f7,#6366f1);color:#fff;border:none;padding:16px 40px;font-size:1.15em;border-radius:12px;cursor:pointer;font-weight:700}button:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(168,85,247,.4)}#s{margin-top:14px;font-size:.88em;min-height:1.3em;max-width:460px}.ok{color:#4ade80}.er{color:#f87171}.n{color:#555;font-size:.72em;margin-top:20px;max-width:460px;line-height:1.5}
 </style>
 </head>
 <body>
-<h1>✦ Лучший мод №1 ✦</h1>
-<div class="ver">v2.1 Production • Bedrock 1.21.40+</div>
-<p class="desc">Надёжная сборка: казино-апгрейдер, стол зачарования+, быстрая печь, сумка хранения, монеты, боевая система. Persistent-хранилище, защита от дюпа, rate-limiter.</p>
-<ul class="features">
-<li><strong>Стол зачарования+</strong> — лазурит + опыт, возврат при снятии, бесплатно в креативе</li>
-<li><strong>Казино-апгрейдер</strong> — колесо фортуны, процедурные цены, формула шансов</li>
-<li><strong>Быстрая печь</strong> — автопереплавка с таймером и топливом</li>
-<li><strong>Сумка хранения</strong> — 5 слотов × 1024, persistent</li>
+<h1>✦ Лучший мод номер 2 ✦</h1>
+<div class="v">v3.1 • Bedrock 1.21.40+ • BP+RP</div>
+<p class="d">Стол зачарования+, казино-апгрейдер, быстрая печь, сумка хранения, монеты, боевая система. Placeholder-текстуры встроены.</p>
+<ul>
+<li><strong>Стол+</strong> — лазурит+опыт, возврат при снятии, креатив бесплатно</li>
+<li><strong>Казино</strong> — колесо фортуны, процедурные цены всех предметов</li>
+<li><strong>Быстрая печь</strong> — автопереплавка с топливом и таймером</li>
+<li><strong>Сумка</strong> — 5 слотов × 1024, persistent хранение</li>
 <li><strong>Монеты 1/5/10</strong> — спавн в 40% сундуков структур</li>
-<li><strong>Боевая система</strong> — scaled sharpness/smite/bane/thorns/protection/AoE</li>
-<li><strong>Storage API</strong> — persistent dynamic properties, атомарные операции</li>
-<li><strong>Rate Limiter</strong> — защита от спама форм (500ms)</li>
+<li><strong>Боевка</strong> — sharpness/smite/bane/thorns/protection/AoE/fire/knockback</li>
+<li><strong>Текстуры</strong> — placeholder PNG генерируются автоматически</li>
 </ul>
-<button id="dl">⬇ Скачать Лучший_мод_1.mcpack</button>
-<div id="status"></div>
-<div class="note">⚠️ После установки: активируй Behavior Pack + Resource Pack. Включи «Beta APIs». Замени текстуры в textures/items/. Команда !price &lt;item&gt; для теста цен.<br><br>Если импорт не удался — проверь что файл весит >1KB и имеет расширение именно .mcpack (не .mcpack.zip)</div>
+<button id="dl">⬇ Скачать Лучший_мод_2.mcpack</button>
+<div id="s"></div>
+<div class="n">Активируй BP+RP в мире. Включи «Beta APIs». !price &lt;item&gt; для теста цен.</div>
 
-<!-- ==================== MANIFEST ==================== -->
-<script type="text/plain" id="manifest">{
-  "format_version": 2,
-  "header": {
-    "name": "Лучший мод №1",
-    "description": "Казино, стол+, печи, сумка, монеты, боевка",
-    "uuid": "b4d2f8a1-3c5e-4a7b-9d1f-2e6a8c0b4d3f",
-    "version": [2, 1, 0],
-    "min_engine_version": [1, 21, 40]
-  },
-  "modules": [
-    {"type":"script","language":"javascript","uuid":"c5e3a9b2-4d6f-4b8c-ae20-3f7b9d1c5e4a","entry":"scripts/main.js","version":[2,1,0]},
-    {"type":"resources","uuid":"d6f4bac3-5e7a-4c9d-bf31-4a8cae2d6f5b","version":[2,1,0]}
-  ],
-  "dependencies": [
-    {"module_name":"@minecraft/server","version":"1.16.0"},
-    {"module_name":"@minecraft/server-ui","version":"1.3.0"}
-  ]
+<script type="text/plain" id="bp">{
+"format_version":2,
+"header":{"name":"Лучший мод номер 2","description":"Казино, стол+, печи, сумка, монеты, боевка","uuid":"a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d","version":[3,1,0],"min_engine_version":[1,21,40]},
+"modules":[{"type":"script","language":"javascript","uuid":"b2c3d4e5-f6a7-4b8c-9d0e-1f2a3b4c5d6e","entry":"scripts/main.js","version":[3,1,0]}],
+"dependencies":[{"module_name":"@minecraft/server","version":"1.16.0"},{"module_name":"@minecraft/server-ui","version":"1.3.0"},{"uuid":"c3d4e5f6-a7b8-4c9d-ae1f-2a3b4c5d6e7f","version":[3,1,0]}]
 }</script>
 
-<!-- ==================== ITEMS ==================== -->
-<script type="text/plain" id="item_upgrader">{
-  "format_version":"1.21.0","minecraft:item":{"description":{"identifier":"enchantplus:upgrader","menu_category":{"category":"equipment"}},"components":{"minecraft:icon":{"texture":"enchantplus_upgrader"},"minecraft:max_stack_size":1,"minecraft:glint":true,"minecraft:display_name":{"value":"§r§d§lАпгрейдер\n§r§7ПКМ → казино улучшения"}}}}
-</script>
-<script type="text/plain" id="item_coin1">{
-  "format_version":"1.21.0","minecraft:item":{"description":{"identifier":"enchantplus:coin_1","menu_category":{"category":"items"}},"components":{"minecraft:icon":{"texture":"enchantplus_coin_1"},"minecraft:max_stack_size":64,"minecraft:display_name":{"value":"§r§eМонета §6(1)"}}}
-</script>
-<script type="text/plain" id="item_coin5">{
-  "format_version":"1.21.0","minecraft:item":{"description":{"identifier":"enchantplus:coin_5","menu_category":{"category":"items"}},"components":{"minecraft:icon":{"texture":"enchantplus_coin_5"},"minecraft:max_stack_size":64,"minecraft:display_name":{"value":"§r§bМонета §3(5)"}}}
-</script>
-<script type="text/plain" id="item_coin10">{
-  "format_version":"1.21.0","minecraft:item":{"description":{"identifier":"enchantplus:coin_10","menu_category":{"category":"items"}},"components":{"minecraft:icon":{"texture":"enchantplus_coin_10"},"minecraft:max_stack_size":64,"minecraft:display_name":{"value":"§r§dМонета §5(10)"}}}
-</script>
-<script type="text/plain" id="item_pouch">{
-  "format_version":"1.21.0","minecraft:item":{"description":{"identifier":"enchantplus:storage_pouch","menu_category":{"category":"equipment"}},"components":{"minecraft:icon":{"texture":"enchantplus_pouch"},"minecraft:max_stack_size":1,"minecraft:glint":true,"minecraft:display_name":{"value":"§r§6§lСумка Хранения\n§r§7ПКМ → открыть (5×1024)"}}}
-</script>
-<script type="text/plain" id="block_fast_furnace">{
-  "format_version":"1.21.0","minecraft:block":{"description":{"identifier":"enchantplus:fast_furnace","menu_category":{"category":"construction"}},"components":{"minecraft:destructible_by_mining":{"seconds_to_destroy":3},"minecraft:light_emission":13,"minecraft:display_name":{"value":"§e§lБыстрая Печь"}}}}
-</script>
-<script type="text/plain" id="item_texture">{
-  "resource_pack_name":"enchantplus","texture_data":{"enchantplus_upgrader":{"textures":"textures/items/upgrader"},"enchantplus_coin_1":{"textures":"textures/items/coin_1"},"enchantplus_coin_5":{"textures":"textures/items/coin_5"},"enchantplus_coin_10":{"textures":"textures/items/coin_10"},"enchantplus_pouch":{"textures":"textures/items/pouch"}}
-</script>
+<script type="text/plain" id="rp">{
+"format_version":2,
+"header":{"name":"Лучший мод номер 2 RP","description":"Текстуры","uuid":"c3d4e5f6-a7b8-4c9d-ae1f-2a3b4c5d6e7f","version":[3,1,0],"min_engine_version":[1,21,40]},
+"modules":[{"type":"resources","uuid":"d4e5f6a7-b8c9-4dae-bf2a-3b4c5d6e7f8a","version":[3,1,0]}]
+}</script>
 
-<!-- ==================== MAIN.JS ==================== -->
-<script type="text/plain" id="mainjs">
-import { world, system, Player, EnchantmentType, EntityDamageCause, EquipmentSlot, GameMode, ItemStack } from "@minecraft/server";
-import { ModalFormData, ActionFormData, MessageFormData } from "@minecraft/server-ui";
+<script type="text/plain" id="i_upg">{"format_version":"1.20.50","minecraft:item":{"description":{"identifier":"ep:upgrader","menu_category":{"category":"equipment"}},"components":{"minecraft:icon":{"texture":"ep_upgrader"},"minecraft:max_stack_size":1,"minecraft:glint":true,"minecraft:display_name":{"value":"§r§d§lАпгрейдер\n§r§7ПКМ → казино"}}}}</script>
+<script type="text/plain" id="i_c1">{"format_version":"1.20.50","minecraft:item":{"description":{"identifier":"ep:coin_1","menu_category":{"category":"items"}},"components":{"minecraft:icon":{"texture":"ep_coin1"},"minecraft:max_stack_size":64,"minecraft:display_name":{"value":"§r§eМонета §6(1)"}}}}</script>
+<script type="text/plain" id="i_c5">{"format_version":"1.20.50","minecraft:item":{"description":{"identifier":"ep:coin_5","menu_category":{"category":"items"}},"components":{"minecraft:icon":{"texture":"ep_coin5"},"minecraft:max_stack_size":64,"minecraft:display_name":{"value":"§r§bМонета §3(5)"}}}}</script>
+<script type="text/plain" id="i_c10">{"format_version":"1.20.50","minecraft:item":{"description":{"identifier":"ep:coin_10","menu_category":{"category":"items"}},"components":{"minecraft:icon":{"texture":"ep_coin10"},"minecraft:max_stack_size":64,"minecraft:display_name":{"value":"§r§dМонета §5(10)"}}}}</script>
+<script type="text/plain" id="i_pou">{"format_version":"1.20.50","minecraft:item":{"description":{"identifier":"ep:pouch","menu_category":{"category":"equipment"}},"components":{"minecraft:icon":{"texture":"ep_pouch"},"minecraft:max_stack_size":1,"minecraft:glint":true,"minecraft:display_name":{"value":"§r§6§lСумка Хранения\n§r§7ПКМ → открыть (5×1024)"}}}}</script>
+<script type="text/plain" id="b_ff">{"format_version":"1.20.50","minecraft:block":{"description":{"identifier":"ep:fast_furnace","menu_category":{"category":"construction"}},"components":{"minecraft:destructible_by_mining":{"seconds_to_destroy":3},"minecraft:light_emission":13,"minecraft:display_name":{"value":"§e§lБыстрая Печь"}}}}</script>
+<script type="text/plain" id="itex">{"resource_pack_name":"ep","texture_data":{"ep_upgrader":{"textures":"textures/items/upgrader"},"ep_coin1":{"textures":"textures/items/coin1"},"ep_coin5":{"textures":"textures/items/coin5"},"ep_coin10":{"textures":"textures/items/coin10"},"ep_pouch":{"textures":"textures/items/pouch"}}}</script>
 
-// ═══════════════════════════════════════════════════════
-// МОДУЛЬ 1: КОНФИГУРАЦИЯ
-// ═══════════════════════════════════════════════════════
-const CONFIG = {
-    maxLevel: 100,
-    xpPerLevel: 0.5,
-    sharpnessPerLevel: 2.0,
-    smitePerLevel: 2.0,
-    banePerLevel: 2.0,
-    thornsPerLevel: 1.0,
-    protectionPerLevel: 0.01,
-    protectionCap: 0.90,
-    fireAspectSeconds: 1,
-    knockbackPerLevel: 0.1,
-    aoeRadius: [0, 2, 3, 4],
-    aoeDamageMult: 0.5,
-    fastSmeltTicks: 5,
-    pouchMaxSlots: 5,
-    pouchMaxStack: 1024,
-    coinLootChance: 0.4,
-    rateLimitMs: 500
+<script type="text/plain" id="js">
+import{world,system,Player,EnchantmentType,EntityDamageCause,EquipmentSlot,GameMode,ItemStack}from"@minecraft/server";
+import{ModalFormData,ActionFormData,MessageFormData}from"@minecraft/server-ui";
+
+// ═══ CONFIG ═══
+const CFG={maxLvl:100,xpPer:.5,sharp:2,smite:2,bane:2,thorns:1,protP:.01,protC:.9,fireS:1,kbP:.1,aoeR:[0,2,3,4],aoeM:.5,smeltT:5,pS:5,pM:1024,coinC:.4,rlMs:500};
+
+// ═══ STORAGE ═══
+const P="ep2_",MX=30000;
+const DB={
+  g(k,d){try{const r=world.getDynamicProperty(P+k);return r==null?d:JSON.parse(r)}catch(e){console.error("[EP2] get "+k+": "+e.message);return d}},
+  s(k,v){try{const j=JSON.stringify(v);if(j.length>MX){console.error("[EP2] large "+k);return false}world.setDynamicProperty(P+k,j);return true}catch(e){console.error("[EP2] set "+k+": "+e.message);return false}},
+  d(k){try{world.setDynamicProperty(P+k,undefined);return true}catch{return false}},
+  gSp(p,s){return this.g("sp_"+p+"_"+s,{la:0,xp:0})},
+  aSp(p,s,l,x){const c=this.gSp(p,s);return this.s("sp_"+p+"_"+s,{la:c.la+l,xp:c.xp+x})},
+  cSp(p,s){const v=this.gSp(p,s);this.d("sp_"+p+"_"+s);return v},
+  gPo(p){return this.g("po_"+p,[])},
+  sPo(p,d){return this.s("po_"+p,d)},
+  iLt(x,y,z){return this.g("lt_"+x+"_"+y+"_"+z,false)},
+  mLt(x,y,z){return this.s("lt_"+x+"_"+y+"_"+z,true)}
 };
 
-// ═══════════════════════════════════════════════════════
-// МОДУЛЬ 2: STORAGE API
-// ═══════════════════════════════════════════════════════
-const SP = "ep_";
-const MPS = 30000;
+// ═══ UTILS ═══
+function isCr(p){try{return p.getGameMode()===GameMode.creative}catch{return false}}
+function gH(p){try{return p.getComponent("minecraft:inventory")?.container?.getItem(p.selectedSlotIndex)}catch{return undefined}}
+function sH(p,i){try{p.getComponent("minecraft:inventory")?.container?.setItem(p.selectedSlotIndex,i);return true}catch(e){console.error("[EP2] sH: "+e.message);return false}}
+function cI(p,t){let n=0;try{const inv=p.getComponent("minecraft:inventory").container;for(let i=0;i<inv.size;i++){const it=inv.getItem(i);if(it?.typeId===t)n+=it.amount}}catch{}return n}
+function xI(p,t,a){let r=a;try{const inv=p.getComponent("minecraft:inventory").container;for(let i=0;i<inv.size&&r>0;i++){const it=inv.getItem(i);if(it?.typeId===t){if(it.amount<=r){r-=it.amount;inv.setItem(i,undefined)}else{it.amount-=r;inv.setItem(i,it);r=0}}}}catch(e){console.error("[EP2] xI: "+e.message)}return a-r}
+function gI(p,st){try{const inv=p.getComponent("minecraft:inventory").container;for(let i=0;i<inv.size;i++){const e=inv.getItem(i);if(e&&e.typeId===st.typeId&&e.amount+st.amount<=(e.maxAmount||64)){e.amount+=st.amount;inv.setItem(i,e);return true}}for(let i=0;i<inv.size;i++){if(!inv.getItem(i)){inv.setItem(i,st);return true}}return false}catch(e){console.error("[EP2] gI: "+e.message);return false}}
+const _rl=new Map();
+function canI(id){const n=Date.now();if(n-(_rl.get(id)||0)<CFG.rlMs)return false;_rl.set(id,n);return true}
+system.runInterval(()=>{const n=Date.now();for(const[i,t]of _rl)if(n-t>10000)_rl.delete(i)},1200);
 
-const Storage = {
-    get(k, d) { try { const r = world.getDynamicProperty(SP + k); return r == null ? (d === undefined ? null : d) : JSON.parse(r); } catch(e) { console.error("[EP] get " + k + ": " + e.message); return d === undefined ? null : d; } },
-    set(k, v) { try { const j = JSON.stringify(v); if (j.length > MPS) { console.error("[EP] too large " + k); return false; } world.setDynamicProperty(SP + k, j); return true; } catch(e) { console.error("[EP] set " + k + ": " + e.message); return false; } },
-    del(k) { try { world.setDynamicProperty(SP + k, undefined); return true; } catch(e) { return false; } },
-    getSpent(pid, sl) { return this.get("sp_" + pid + "_" + sl, { lapis: 0, xp: 0 }); },
-    addSpent(pid, sl, la, xp) { const c = this.getSpent(pid, sl); return this.set("sp_" + pid + "_" + sl, { lapis: c.lapis + la, xp: c.xp + xp }); },
-    clearSpent(pid, sl) { const s = this.getSpent(pid, sl); this.del("sp_" + pid + "_" + sl); return s; },
-    getPouch(pid) { return this.get("pc_" + pid, []); },
-    savePouch(pid, d) { return this.set("pc_" + pid, d); },
-    isLooted(x, y, z) { return this.get("lt_" + x + "_" + y + "_" + z, false); },
-    markLooted(x, y, z) { return this.set("lt_" + x + "_" + y + "_" + z, true); }
-};
+// ═══ VALUES ═══
+const MV={"minecraft:dirt":.1,"minecraft:grass_block":.1,"minecraft:cobblestone":.2,"minecraft:stone":.3,"minecraft:oak_log":.5,"minecraft:oak_planks":.3,"minecraft:coal":.3,"minecraft:charcoal":.3,"minecraft:iron_ingot":5,"minecraft:iron_nugget":.55,"minecraft:gold_ingot":10,"minecraft:gold_nugget":1.1,"minecraft:diamond":25,"minecraft:emerald":15,"minecraft:lapis_lazuli":1.5,"minecraft:redstone":.8,"minecraft:quartz":1,"minecraft:amethyst_shard":3,"minecraft:netherite_ingot":100,"minecraft:netherite_scrap":22,"minecraft:ender_pearl":8,"minecraft:blaze_rod":6,"minecraft:ghast_tear":20,"minecraft:nether_star":500,"minecraft:totem_of_undying":80,"minecraft:elytra":120,"minecraft:enchanted_golden_apple":200,"minecraft:dragon_egg":1000,"minecraft:beacon":300,"minecraft:shulker_shell":40,"ep:coin_1":1,"ep:coin_5":5,"ep:coin_10":10};
+const MB={wood:.4,stone:.3,iron:5,gold:10,diamond:25,netherite:100,leather:.8,copper:2,end:15,nether:8};
+const TM={sword:1.2,pickaxe:1.3,axe:1.1,shovel:1,hoe:.9,helmet:1,chestplate:1.6,leggings:1.4,boots:1.1,ingot:1,nugget:.11,block:9,ore:1.5,log:1,planks:.6};
+function hsh(s){let h=0x811c9dc5;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,0x01000193)}return(h>>>0)/0xFFFFFFFF}
+function gV(t){if(MV[t]!==undefined)return MV[t];const c=t.replace("minecraft:","");let m=null,ty=null;for(const k of Object.keys(MB))if(c.includes(k)){m=k;break}for(const k of Object.keys(TM))if(c.endsWith("_"+k)||c===k){ty=k;break}if(m&&ty)return+(MB[m]*TM[ty]).toFixed(2);if(m)return MB[m];if(ty)return+(.5*TM[ty]).toFixed(2);const h=hsh(t);if(h<.7)return+(.1+h*7).toFixed(2);if(h<.95)return+(5+(h-.7)*60).toFixed(2);return+(20+(h-.95)*600).toFixed(2)}
 
-// ═══════════════════════════════════════════════════════
-// МОДУЛЬ 3: УТИЛИТЫ
-// ═══════════════════════════════════════════════════════
-function isCr(p) { try { return p.getGameMode() === GameMode.creative; } catch { return false; } }
-function gH(p) { try { return p.getComponent("minecraft:inventory")?.container?.getItem(p.selectedSlotIndex); } catch { return undefined; } }
-function sH(p, i) { try { p.getComponent("minecraft:inventory")?.container?.setItem(p.selectedSlotIndex, i); return true; } catch { return false; } }
-function cI(p, tid) { let n = 0; try { const inv = p.getComponent("minecraft:inventory").container; for (let i = 0; i < inv.size; i++) { const it = inv.getItem(i); if (it?.typeId === tid) n += it.amount; } } catch {} return n; }
-function xI(p, tid, amt) { let rem = amt; try { const inv = p.getComponent("minecraft:inventory").container; for (let i = 0; i < inv.size && rem > 0; i++) { const it = inv.getItem(i); if (it?.typeId === tid) { if (it.amount <= rem) { rem -= it.amount; inv.setItem(i, undefined); } else { it.amount -= rem; inv.setItem(i, it); rem = 0; } } } } catch {} return amt - rem; }
-function gI(p, st) { try { const inv = p.getComponent("minecraft:inventory").container; for (let i = 0; i < inv.size; i++) { const ex = inv.getItem(i); if (ex && ex.typeId === st.typeId && ex.amount + st.amount <= (ex.maxAmount || 64)) { ex.amount += st.amount; inv.setItem(i, ex); return true; } } for (let i = 0; i < inv.size; i++) { if (!inv.getItem(i)) { inv.setItem(i, st); return true; } } return false; } catch { return false; } }
+// ═══ ENCHANTS ═══
+const EN={sharpness:{ru:"Острота",mx:100},smite:{ru:"Небесная кара",mx:100},bane_of_arthropods:{ru:"Бич членистоногих",mx:100},knockback:{ru:"Отдача",mx:100},fire_aspect:{ru:"Заговор огня",mx:100},looting:{ru:"Добыча",mx:100},unbreaking:{ru:"Прочность",mx:100},mending:{ru:"Починка",mx:100},protection:{ru:"Защита",mx:100},fire_protection:{ru:"Огнеупорность",mx:100},blast_protection:{ru:"Взрывоустойчивость",mx:100},projectile_protection:{ru:"Защита от снарядов",mx:100},feather_falling:{ru:"Невесомость",mx:100},respiration:{ru:"Подводное дыхание",mx:100},aqua_affinity:{ru:"Подводник",mx:100},depth_strider:{ru:"Подводная ходьба",mx:100},frost_walker:{ru:"Ледоход",mx:100},thorns:{ru:"Шипы",mx:100},soul_speed:{ru:"Скорость души",mx:100},swift_sneak:{ru:"Проворство",mx:100},efficiency:{ru:"Эффективность",mx:100},fortune:{ru:"Удача",mx:100},silk_touch:{ru:"Шёлковое касание",mx:100},power:{ru:"Сила",mx:100},punch:{ru:"Откидывание",mx:100},flame:{ru:"Воспламенение",mx:100},infinity:{ru:"Бесконечность",mx:100},multishot:{ru:"Тройной выстрел",mx:100},piercing:{ru:"Пронзающая стрела",mx:100},quick_charge:{ru:"Быстрая перезарядка",mx:100},impaling:{ru:"Пронзатель",mx:100},loyalty:{ru:"Верность",mx:100},riptide:{ru:"Тягун",mx:100},channeling:{ru:"Громовержец",mx:100},luck_of_the_sea:{ru:"Везучий рыбак",mx:100},lure:{ru:"Приманка",mx:100},aoe:{ru:"Урон по области",mx:3,cu:true}};
+function catE(id){const h=s=>id.endsWith(s);if(h("_sword"))return["sharpness","smite","bane_of_arthropods","knockback","fire_aspect","looting","unbreaking","mending","aoe"];if(h("_axe"))return["sharpness","smite","bane_of_arthropods","efficiency","fortune","silk_touch","unbreaking","mending"];if(h("_pickaxe")||h("_shovel")||h("_hoe"))return["efficiency","fortune","silk_touch","unbreaking","mending"];if(h("_helmet"))return["protection","fire_protection","blast_protection","projectile_protection","respiration","aqua_affinity","thorns","unbreaking","mending"];if(h("_chestplate"))return["protection","fire_protection","blast_protection","projectile_protection","thorns","unbreaking","mending"];if(h("_leggings"))return["protection","fire_protection","blast_protection","projectile_protection","swift_sneak","thorns","unbreaking","mending"];if(h("_boots"))return["protection","fire_protection","blast_protection","projectile_protection","feather_falling","depth_strider","frost_walker","soul_speed","thorns","unbreaking","mending"];if(id==="minecraft:bow")return["power","punch","flame","infinity","unbreaking","mending"];if(id==="minecraft:crossbow")return["multishot","piercing","quick_charge","unbreaking","mending"];if(id==="minecraft:trident")return["impaling","loyalty","riptide","channeling","unbreaking","mending"];if(id==="minecraft:fishing_rod")return["luck_of_the_sea","lure","unbreaking","mending"];return["unbreaking","mending"]}
+const EP=["_sword","_pickaxe","_axe","_shovel","_hoe","_helmet","_chestplate","_leggings","_boots","_bow","_crossbow","_trident","_mace","minecraft:elytra","minecraft:shield","minecraft:fishing_rod","minecraft:shears","minecraft:flint_and_steel"];
+function isE(id){return EP.some(p=>id.endsWith(p)||id===p)}
+function rU(item){const m={};if(!item)return m;try{for(const l of item.getLore())if(l.startsWith("§8UPG:"))for(const p of l.slice(6).split(";")){const[k,v]=p.split("=");if(k&&v)m[k]=parseInt(v)}}catch{}return m}
+function wU(item,map){const ln=[],pr=[];for(const[id,lv]of Object.entries(map)){const i=EN[id];if(!i)continue;ln.push("§r§9"+i.ru+" "+lv);pr.push(id+"="+lv)}if(pr.length)ln.push("§8UPG:"+pr.join(";"));try{item.setLore(ln)}catch(e){console.error("[EP2] wU: "+e.message)}}
+function gEC(eid,lv){const i=EN[eid];if(!i)return{la:999,xp:999};return{la:Math.ceil((i.cu?8:3)+lv*.3),xp:Math.ceil((i.cu?10:5)+lv*CFG.xpPer)}}
 
-const _rl = new Map();
-function canI(pid) { const now = Date.now(); if (now - (_rl.get(pid) || 0) < CONFIG.rateLimitMs) return false; _rl.set(pid, now); return true; }
-system.runInterval(() => { const now = Date.now(); for (const [id, t] of _rl) if (now - t > 10000) _rl.delete(id); }, 1200);
-
-// ═══════════════════════════════════════════════════════
-// МОДУЛЬ 4: ЦЕННОСТИ
-// ═══════════════════════════════════════════════════════
-const MV = {
-    "minecraft:dirt":0.1,"minecraft:grass_block":0.1,"minecraft:cobblestone":0.2,"minecraft:stone":0.3,
-    "minecraft:oak_log":0.5,"minecraft:oak_planks":0.3,"minecraft:coal":0.3,"minecraft:charcoal":0.3,
-    "minecraft:iron_ingot":5,"minecraft:iron_nugget":0.55,"minecraft:gold_ingot":10,"minecraft:gold_nugget":1.1,
-    "minecraft:diamond":25,"minecraft:emerald":15,"minecraft:lapis_lazuli":1.5,"minecraft:redstone":0.8,
-    "minecraft:quartz":1,"minecraft:amethyst_shard":3,"minecraft:netherite_ingot":100,"minecraft:netherite_scrap":22,
-    "minecraft:ender_pearl":8,"minecraft:blaze_rod":6,"minecraft:ghast_tear":20,"minecraft:nether_star":500,
-    "minecraft:totem_of_undying":80,"minecraft:elytra":120,"minecraft:enchanted_golden_apple":200,
-    "minecraft:dragon_egg":1000,"minecraft:beacon":300,"minecraft:shulker_shell":40,
-    "enchantplus:coin_1":1,"enchantplus:coin_5":5,"enchantplus:coin_10":10
-};
-const MB = {wood:0.4,stone:0.3,iron:5,gold:10,diamond:25,netherite:100,leather:0.8,chainmail:6,copper:2,prismarine:4,end:15,nether:8};
-const TM = {sword:1.2,pickaxe:1.3,axe:1.1,shovel:1.0,hoe:0.9,helmet:1.0,chestplate:1.6,leggings:1.4,boots:1.1,ingot:1.0,nugget:0.11,block:9.0,ore:1.5,log:1.0,planks:0.6,slab:0.3,stairs:0.7};
-function sH2(s) { let h = 0x811c9dc5; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193); } return (h >>> 0) / 0xFFFFFFFF; }
-function getItemValue(tid) {
-    if (MV[tid] !== undefined) return MV[tid];
-    const c = tid.replace("minecraft:", "");
-    let mat = null, type = null;
-    for (const m of Object.keys(MB)) if (c.includes(m)) { mat = m; break; }
-    for (const t of Object.keys(TM)) if (c.endsWith("_" + t) || c === t) { type = t; break; }
-    if (mat && type) return +(MB[mat] * TM[type]).toFixed(2);
-    if (mat) return MB[mat];
-    if (type) return +(0.5 * TM[type]).toFixed(2);
-    const h = sH2(tid);
-    if (h < 0.70) return +(0.1 + h * 7).toFixed(2);
-    if (h < 0.95) return +(5 + (h - 0.7) * 60).toFixed(2);
-    return +(20 + (h - 0.95) * 600).toFixed(2);
+// ═══ ENCHANT TABLE ═══
+world.beforeEvents.playerInteractWithBlock.subscribe(ev=>{if(ev.block.typeId!=="minecraft:enchanting_table"||!ev.isFirstEvent)return;ev.cancel=true;system.run(()=>{if(!canI(ev.player.id))return;oET(ev.player)})});
+function oET(player){
+  const item=gH(player);
+  if(!item||!isE(item.typeId)){new MessageFormData().title("📖 Стол зачарования+").body("§cВозьми оружие/броню/инструмент в руку.").button1("Ок").button2("Закрыть").show(player);return}
+  const av=catE(item.typeId);
+  if(!av.length){new MessageFormData().title("📖 Стол+").body("§cНет доступных чар.").button1("Ок").button2("Закрыть").show(player);return}
+  const cur=rU(item),nm=av.map(id=>EN[id].ru+(cur[id]?" §a("+cur[id]+")":"")),cr=isCr(player);
+  new ModalFormData().title("§d§l✦ Стол Зачарования+ ✦").dropdown("§bЗачарование:",nm,0).textField("§eУровень (1–100):","25","1").toggle("§cСнять ВСЕ (возврат ресурсов)",false).show(player).then(r=>{
+    if(r.canceled)return;const[idx,ls,ra]=r.formValues;
+    if(ra){const fr=gH(player);if(!fr)return;const sp=DB.cSp(player.id,player.selectedSlotIndex);if(!cr&&(sp.la>0||sp.xp>0)){try{player.addLevels(sp.xp)}catch{}if(sp.la>0)gI(player,new ItemStack("minecraft:lapis_lazuli",Math.min(sp.la,64)));player.sendMessage("§a✦ Возврат: 💎"+sp.la+" ⭐"+sp.xp)}try{fr.getComponent("minecraft:enchantable")?.removeAllEnchantments()}catch{}wU(fr,{});sH(player,fr);player.playSound("random.anvil_use");player.sendMessage("§e✦ Снято.");return}
+    const id=av[idx],inf=EN[id],mx=Math.min(inf.mx,CFG.maxLvl),lv=parseInt(ls);
+    if(!Number.isFinite(lv)||lv<1||lv>mx){player.sendMessage("§c✦ Уровень: 1–"+mx);return}
+    const co=gEC(id,lv),lh=cI(player,"minecraft:lapis_lazuli"),xh=player.level,ca=cr||(lh>=co.la&&xh>=co.xp);
+    if(!ca){const lc=lh>=co.la?"§a":"§c",xc=xh>=co.xp?"§a":"§c";new MessageFormData().title("§c✦ Нет ресурсов ✦").body("§7"+inf.ru+" "+lv+"\n━━━━━━━━━━━━\n"+lc+"💎 "+co.la+" §7(у тебя: "+lh+")\n"+xc+"⭐ "+co.xp+" §7(у тебя: "+xh+")").button1("Ок").button2("Закрыть").show(player);return}
+    new MessageFormData().title("§a✦ Подтверждение ✦").body("§7"+inf.ru+" "+lv+"\n━━━━━━━━━━━━\n§a💎 "+co.la+"\n§a⭐ "+co.xp+(cr?"\n§e(бесплатно)":"")).button1("§a✦ Зачаровать ✦").button2("Отмена").show(player).then(cf=>{
+      if(cf.canceled||cf.formValues[0]!==0)return;
+      const lh2=cI(player,"minecraft:lapis_lazuli"),xh2=player.level;
+      if(!cr&&(lh2<co.la||xh2<co.xp)){player.sendMessage("§cРесурсы изменились.");return}
+      const fr=gH(player);if(!fr)return;
+      if(!inf.cu)try{fr.getComponent("minecraft:enchantable")?.addEnchantment({type:new EnchantmentType(id),level:Math.min(lv,new EnchantmentType(id).maxLevel)})}catch(e){console.warn("[EP2] ench: "+e.message)}
+      const mp=rU(fr);mp[id]=lv;wU(fr,mp);sH(player,fr);
+      if(!cr){xI(player,"minecraft:lapis_lazuli",co.la);player.addLevels(-co.xp)}
+      DB.aSp(player.id,player.selectedSlotIndex,co.la,co.xp);
+      player.playSound("random.anvil_use");try{player.dimension.spawnParticle("minecraft:enchanting_table_particle",player.location)}catch{}
+      player.sendMessage("§a§l✦ Успех! §9"+inf.ru+" "+lv+(cr?" §e(бесплатно)":" §7(-💎"+co.la+" -⭐"+co.xp+")"))
+    })
+  })
 }
 
-// ═══════════════════════════════════════════════════════
-// МОДУЛЬ 5: ЧАРЫ + LORE
-// ═══════════════════════════════════════════════════════
-const EN = {
-    sharpness:{ru:"Острота",max:100},smite:{ru:"Небесная кара",max:100},
-    bane_of_arthropods:{ru:"Бич членистоногих",max:100},knockback:{ru:"Отдача",max:100},
-    fire_aspect:{ru:"Заговор огня",max:100},looting:{ru:"Добыча",max:100},
-    unbreaking:{ru:"Прочность",max:100},mending:{ru:"Починка",max:100},
-    protection:{ru:"Защита",max:100},fire_protection:{ru:"Огнеупорность",max:100},
-    blast_protection:{ru:"Взрывоустойчивость",max:100},projectile_protection:{ru:"Защита от снарядов",max:100},
-    feather_falling:{ru:"Невесомость",max:100},respiration:{ru:"Подводное дыхание",max:100},
-    aqua_affinity:{ru:"Подводник",max:100},depth_strider:{ru:"Подводная ходьба",max:100},
-    frost_walker:{ru:"Ледоход",max:100},thorns:{ru:"Шипы",max:100},
-    soul_speed:{ru:"Скорость души",max:100},swift_sneak:{ru:"Проворство",max:100},
-    efficiency:{ru:"Эффективность",max:100},fortune:{ru:"Удача",max:100},
-    silk_touch:{ru:"Шёлковое касание",max:100},power:{ru:"Сила",max:100},
-    punch:{ru:"Откидывание",max:100},flame:{ru:"Воспламенение",max:100},
-    infinity:{ru:"Бесконечность",max:100},multishot:{ru:"Тройной выстрел",max:100},
-    piercing:{ru:"Пронзающая стрела",max:100},quick_charge:{ru:"Быстрая перезарядка",max:100},
-    impaling:{ru:"Пронзатель",max:100},loyalty:{ru:"Верность",max:100},
-    riptide:{ru:"Тягун",max:100},channeling:{ru:"Громовержец",max:100},
-    luck_of_the_sea:{ru:"Везучий рыбак",max:100},lure:{ru:"Приманка",max:100},
-    aoe:{ru:"Урон по области",max:3,custom:true}
-};
-function catE(id) {
-    const h = s => id.endsWith(s);
-    if (h("_sword")) return ["sharpness","smite","bane_of_arthropods","knockback","fire_aspect","looting","unbreaking","mending","aoe"];
-    if (h("_axe")) return ["sharpness","smite","bane_of_arthropods","efficiency","fortune","silk_touch","unbreaking","mending"];
-    if (h("_pickaxe")||h("_shovel")||h("_hoe")) return ["efficiency","fortune","silk_touch","unbreaking","mending"];
-    if (h("_helmet")) return ["protection","fire_protection","blast_protection","projectile_protection","respiration","aqua_affinity","thorns","unbreaking","mending"];
-    if (h("_chestplate")) return ["protection","fire_protection","blast_protection","projectile_protection","thorns","unbreaking","mending"];
-    if (h("_leggings")) return ["protection","fire_protection","blast_protection","projectile_protection","swift_sneak","thorns","unbreaking","mending"];
-    if (h("_boots")) return ["protection","fire_protection","blast_protection","projectile_protection","feather_falling","depth_strider","frost_walker","soul_speed","thorns","unbreaking","mending"];
-    if (id==="minecraft:bow") return ["power","punch","flame","infinity","unbreaking","mending"];
-    if (id==="minecraft:crossbow") return ["multishot","piercing","quick_charge","unbreaking","mending"];
-    if (id==="minecraft:trident") return ["impaling","loyalty","riptide","channeling","unbreaking","mending"];
-    if (id==="minecraft:fishing_rod") return ["luck_of_the_sea","lure","unbreaking","mending"];
-    return ["unbreaking","mending"];
+// ═══ CASINO ═══
+world.beforeEvents.itemUse.subscribe(ev=>{if(ev.itemStack?.typeId!=="ep:upgrader")return;ev.cancel=true;system.run(()=>{if(!canI(ev.source.id))return;oC(ev.source)})});
+function oC(player){
+  const inv=player.getComponent("minecraft:inventory").container,us=player.selectedSlotIndex,sl=[],sn=[];
+  for(let i=0;i<36;i++){if(i===us)continue;const it=inv.getItem(i);if(!it||it.typeId==="ep:upgrader")continue;sl.push(i);sn.push("["+i+"] "+it.typeId.replace("minecraft:","").replace(/_/g," ")+" §7("+gV(it.typeId)+")")}
+  if(!sl.length){new MessageFormData().title("❌ Нет предметов").body("Положи предмет в инвентарь.").button1("Ок").button2("Закрыть").show(player);return}
+  new ModalFormData().title("🎰 Апгрейдер-Казино").dropdown("Предмет:",sn,0).show(player).then(r1=>{
+    if(r1.canceled)return;const ts=sl[r1.formValues[0]],ti=inv.getItem(ts);if(!ti)return;
+    const val=gV(ti.typeId);
+    new ModalFormData().title("🎯 Цель: "+ti.typeId.replace("minecraft:","")).textField("Текущая: "+val+". Целевая:","25",String(Math.round(val*2))).toggle("Крутить!",false).show(player).then(r2=>{
+      if(r2.canceled||!r2.formValues[1])return;const tv=parseFloat(r2.formValues[0]);
+      if(!tv||tv<=val){player.sendMessage("§cЦель > текущей!");return}
+      const ra=tv/val,ch=Math.min(99,(1/ra)*100);spW(player,ch,ti,ts,tv,val)
+    })
+  })
 }
-const EP = ["_sword","_pickaxe","_axe","_shovel","_hoe","_helmet","_chestplate","_leggings","_boots","_bow","_crossbow","_trident","_mace","minecraft:elytra","minecraft:shield","minecraft:fishing_rod","minecraft:shears","minecraft:flint_and_steel"];
-function isE(id) { return EP.some(p => id.endsWith(p) || id === p); }
-function rU(item) { const m = {}; if (!item) return m; try { for (const l of item.getLore()) if (l.startsWith("§8UPG:")) for (const p of l.slice(6).split(";")) { const [k,v]=p.split("="); if(k&&v) m[k]=parseInt(v); } } catch {} return m; }
-function wU(item, map) { const lines = [], pairs = []; for (const [id, lvl] of Object.entries(map)) { const info = EN[id]; if (!info) continue; lines.push("§r§9" + info.ru + " " + lvl); pairs.push(id + "=" + lvl); } if (pairs.length) lines.push("§8UPG:" + pairs.join(";")); try { item.setLore(lines); } catch {} }
-function gEC(eid, lvl) { const info = EN[eid]; if (!info) return { lapis: 999, xp: 999 }; const bl = info.custom ? 8 : 3, bx = info.custom ? 10 : 5; return { lapis: Math.ceil(bl + lvl * 0.3), xp: Math.ceil(bx + lvl * CONFIG.xpPerLevel) }; }
+function spW(player,ch,ti,ts,tv,cv){
+  let tk=0;const tot=40,ra=(tv/cv).toFixed(1);
+  player.sendMessage("§e🎡 Шанс: §f1 к "+ra+" §e("+ch.toFixed(2)+"%)");player.playSound("note.harp");
+  const iv=system.runInterval(()=>{tk++;if(tk%3===0)try{player.playSound("random.click")}catch{};const a=(tk/tot)*Math.PI*8;try{player.dimension.spawnParticle("minecraft:endrod",{x:player.location.x+Math.cos(a)*1.5,y:player.location.y+1.5,z:player.location.z+Math.sin(a)*1.5})}catch{};if(tk>=tot){system.clearRun(iv);rsW(player,ch,ti,ts,tv,cv)}},1)
+}
+function rsW(player,ch,ti,ts,tv,cv){
+  const rl=Math.random()*100,ok=rl<ch,inv=player.getComponent("minecraft:inventory").container;
+  if(ok){const ra=tv/cv;player.sendMessage("§a§l✨ УСПЕХ! §a1 к "+ra.toFixed(1));player.playSound("random.levelup");try{player.dimension.spawnParticle("minecraft:totem_particle",player.location)}catch{};const tid=Object.entries(MV).find(([_,v])=>Math.abs(v-tv)<.01)?.[0];if(tid&&tid!==ti.typeId){inv.setItem(ts,new ItemStack(tid,ti.amount));player.sendMessage("§aПолучен: "+tid.replace("minecraft:",""))}else{const fr=inv.getItem(ts);if(fr){fr.amount=Math.min(fr.maxAmount||64,fr.amount*Math.max(2,Math.round(ra)));inv.setItem(ts,fr)}player.sendMessage("§aКоличество увеличено!")}}
+  else{inv.setItem(ts,undefined);player.sendMessage("§c§l💀 ПРОИГРЫШ! Предмет потерян.");player.playSound("random.anvil_break");try{player.dimension.spawnParticle("minecraft:large_explosion",player.location)}catch{}}
+}
 
-// ═══════════════════════════════════════════════════════
-// МОДУЛЬ 6: СТОЛ ЗАЧАРОВАНИЯ+
-// ═══════════════════════════════════════════════════════
-world.beforeEvents.playerInteractWithBlock.subscribe(ev => {
-    if (ev.block.typeId !== "minecraft:enchanting_table" || !ev.isFirstEvent) return;
-    ev.cancel = true;
-    system.run(() => { if (!canI(ev.player.id)) return; oET(ev.player); });
+// ═══ FAST FURNACE ═══
+const SR={"minecraft:iron_ore":"minecraft:iron_ingot","minecraft:gold_ore":"minecraft:gold_ingot","minecraft:copper_ore":"minecraft:copper_ingot","minecraft:diamond_ore":"minecraft:diamond","minecraft:coal_ore":"minecraft:coal","minecraft:lapis_ore":"minecraft:lapis_lazuli","minecraft:redstone_ore":"minecraft:redstone","minecraft:emerald_ore":"minecraft:emerald","minecraft:nether_quartz_ore":"minecraft:quartz","minecraft:ancient_debris":"minecraft:netherite_scrap","minecraft:raw_iron":"minecraft:iron_ingot","minecraft:raw_gold":"minecraft:gold_ingot","minecraft:raw_copper":"minecraft:copper_ingot","minecraft:sand":"minecraft:glass","minecraft:cobblestone":"minecraft:stone","minecraft:clay_ball":"minecraft:brick","minecraft:oak_log":"minecraft:charcoal","minecraft:porkchop":"minecraft:cooked_porkchop","minecraft:beef":"minecraft:cooked_beef","minecraft:chicken":"minecraft:cooked_chicken","minecraft:cod":"minecraft:cooked_cod","minecraft:salmon":"minecraft:cooked_salmon","minecraft:potato":"minecraft:baked_potato"};
+const FV={"minecraft:coal":8,"minecraft:charcoal":8,"minecraft:coal_block":80,"minecraft:oak_log":1.5,"minecraft:oak_planks":1.5,"minecraft:stick":.5,"minecraft:blaze_rod":12,"minecraft:lava_bucket":100};
+const aF=new Map();
+world.beforeEvents.playerInteractWithBlock.subscribe(ev=>{
+  if(ev.block.typeId!=="ep:fast_furnace"||!ev.isFirstEvent)return;ev.cancel=true;
+  const bl=ev.block,key=bl.x+","+bl.y+","+bl.z;
+  system.run(()=>{
+    if(!canI(ev.player.id))return;
+    if(aF.has(key)){new ActionFormData().title("🔥 Быстрая Печь").body("§aРаботает!\n§7Авто каждые "+(CFG.smeltT/20).toFixed(1)+" сек.").button1("Стоп").button2("Закрыть").show(ev.player).then(r=>{if(!r.canceled&&r.selection===0){system.clearRun(aF.get(key));aF.delete(key);ev.player.sendMessage("§eОстановлена.")}});return}
+    new ActionFormData().title("🔥 Быстрая Печь").body("§eЗапустить автопереплавку?\n§7Нужно топливо в нижнем слоте.").button1("🔥 Старт").button2("Закрыть").show(ev.player).then(r=>{
+      if(r.canceled||r.selection!==0)return;
+      const iv=system.runInterval(()=>{try{const ct=bl.getComponent("minecraft:inventory")?.container;if(!ct){system.clearRun(iv);aF.delete(key);return}const inp=ct.getItem(0),ful=ct.getItem(1);if(!inp||!ful)return;const rid=SR[inp.typeId];if(!rid)return;if((FV[ful.typeId]||0)<=0)return;inp.amount--;if(inp.amount<=0)ct.setItem(0,undefined);else ct.setItem(0,inp);ful.amount--;if(ful.amount<=0)ct.setItem(1,undefined);else ct.setItem(1,ful);const rs=new ItemStack(rid,1);let ok=false;for(let i=2;i<ct.size;i++){const e=ct.getItem(i);if(e&&e.typeId===rid&&e.amount<(e.maxAmount||64)){e.amount++;ct.setItem(i,e);ok=true;break}}if(!ok)for(let i=2;i<ct.size;i++){if(!ct.getItem(i)){ct.setItem(i,rs);break}}}catch(e){console.error("[EP2] furnace: "+e.message);system.clearRun(iv);aF.delete(key)}},CFG.smeltT);
+      aF.set(key,iv);ev.player.sendMessage("§a🔥 Запущена!");ev.player.playSound("block.furnace.fire_crackle")
+    })
+  })
 });
 
-function oET(player) {
-    const item = gH(player);
-    if (!item || !isE(item.typeId)) { new MessageFormData().title("📖 Стол зачарования+").body("§cВозьми оружие, броню или инструмент в руку.").button1("Ок").button2("Закрыть").show(player); return; }
-    const av = catE(item.typeId);
-    if (!av.length) { new MessageFormData().title("📖 Стол зачарования+").body("§cНет доступных чар.").button1("Ок").button2("Закрыть").show(player); return; }
-    const cur = rU(item);
-    const names = av.map(id => EN[id].ru + (cur[id] ? " §a(" + cur[id] + ")" : ""));
-    const cr = isCr(player);
-    new ModalFormData().title("§d§l✦ Стол Зачарования+ ✦").dropdown("§bЗачарование:", names, 0).textField("§eУровень (1–100):", "например: 25", "1").toggle("§cСнять ВСЕ улучшения (возврат ресурсов)", false).show(player).then(r => {
-        if (r.canceled) return;
-        const [idx, lvlStr, resetAll] = r.formValues;
-        if (resetAll) {
-            const fresh = gH(player); if (!fresh) return;
-            const spent = Storage.clearSpent(player.id, player.selectedSlotIndex);
-            if (!cr && (spent.lapis > 0 || spent.xp > 0)) { try { player.addLevels(spent.xp); } catch {} if (spent.lapis > 0) gI(player, new ItemStack("minecraft:lapis_lazuli", Math.min(spent.lapis, 64))); player.sendMessage("§a✦ Возвращено: 💎" + spent.lapis + " лазурита, ⭐" + spent.xp + " ур."); }
-            try { fresh.getComponent("minecraft:enchantable")?.removeAllEnchantments(); } catch {}
-            wU(fresh, {}); sH(player, fresh); player.playSound("random.anvil_use"); player.sendMessage("§e✦ Все улучшения сняты."); return;
-        }
-        const id = av[idx], info = EN[id];
-        const max = Math.min(info.max, CONFIG.maxLevel), level = parseInt(lvlStr);
-        if (!Number.isFinite(level) || level < 1 || level > max) { player.sendMessage("§c✦ Уровень: 1–" + max); return; }
-        const cost = gEC(id, level);
-        const lh = cI(player, "minecraft:lapis_lazuli"), xh = player.level;
-        const ca = cr || (lh >= cost.lapis && xh >= cost.xp);
-        if (!ca) { const lc = lh >= cost.lapis ? "§a" : "§c", xc = xh >= cost.xp ? "§a" : "§c"; new MessageFormData().title("§c✦ Недостаточно ресурсов ✦").body("§7" + info.ru + " " + level + "\n━━━━━━━━━━━━━━━━\n" + lc + "💎 Лазурит: " + cost.lapis + " §7(у тебя: " + lh + ")\n" + xc + "⭐ Опыт: " + cost.xp + " ур. §7(у тебя: " + xh + ")\n━━━━━━━━━━━━━━━━\n§cНе хватает!").button1("Ок").button2("Закрыть").show(player); return; }
-        new MessageFormData().title("§a✦ Подтверждение ✦").body("§7" + info.ru + " " + level + "\n━━━━━━━━━━━━━━━━\n§a💎 Лазурит: " + cost.lapis + "\n§a⭐ Опыт: " + cost.xp + " ур.\n━━━━━━━━━━━━━━━━\n" + (cr ? "§e(Креатив: бесплатно)" : "§eПрименить?")).button1("§a✦ Зачаровать ✦").button2("Отмена").show(player).then(cf => {
-            if (cf.canceled || cf.formValues[0] !== 0) return;
-            const lh2 = cI(player, "minecraft:lapis_lazuli"), xh2 = player.level;
-            if (!cr && (lh2 < cost.lapis || xh2 < cost.xp)) { player.sendMessage("§cРесурсы изменились, повторите."); return; }
-            const fresh = gH(player); if (!fresh) return;
-            if (!info.custom) { try { const ench = fresh.getComponent("minecraft:enchantable"); const type = new EnchantmentType(id); ench?.addEnchantment({ type, level: Math.min(level, type.maxLevel) }); } catch {} }
-            const map = rU(fresh); map[id] = level; wU(fresh, map); sH(player, fresh);
-            if (!cr) { xI(player, "minecraft:lapis_lazuli", cost.lapis); player.addLevels(-cost.xp); }
-            Storage.addSpent(player.id, player.selectedSlotIndex, cost.lapis, cost.xp);
-            player.playSound("random.anvil_use"); try { player.dimension.spawnParticle("minecraft:enchanting_table_particle", player.location); } catch {}
-            player.sendMessage("§a§l✦ Успех! §r§9" + info.ru + " " + level + (cr ? " §e(бесплатно)" : " §7(-💎" + cost.lapis + " -⭐" + cost.xp + ")"));
-        });
-    });
+// ═══ POUCH ═══
+world.beforeEvents.itemUse.subscribe(ev=>{if(ev.itemStack?.typeId!=="ep:pouch")return;ev.cancel=true;system.run(()=>{if(!canI(ev.source.id))return;oP(ev.source)})});
+function oP(player){
+  const data=DB.gPo(player.id),btn=["§a➕ Положить из руки"];
+  for(let i=0;i<CFG.pS;i++){const s=data[i];btn.push(s?"§e["+s.id.replace("minecraft:","")+"] x"+s.count:"§7[Пусто "+(i+1)+"]")}
+  btn.push("§c🗑 Очистить");
+  new ActionFormData().title("🎒 Сумка Хранения").body("§75 слотов × 1024 | persistent").buttons(btn).show(player).then(r=>{
+    if(r.canceled)return;
+    if(r.selection===0){const hd=gH(player);if(!hd||hd.typeId==="ep:pouch"){player.sendMessage("§cВозьми предмет (не сумку).");return}const fr=DB.gPo(player.id),ex=fr.find(s=>s.id===hd.typeId);if(ex){const sp=CFG.pM-ex.count;if(sp<=0){player.sendMessage("§cСтак полон (1024).");return}const ad=Math.min(hd.amount,sp);ex.count+=ad;hd.amount-=ad;if(hd.amount<=0)sH(player,undefined);else sH(player,hd);DB.sPo(player.id,fr);player.sendMessage("§a➕ +"+ad+" (всего: "+ex.count+")")}else{if(fr.length>=CFG.pS){player.sendMessage("§cВсе 5 слотов заняты.");return}const ad=Math.min(hd.amount,CFG.pM);fr.push({id:hd.typeId,count:ad});hd.amount-=ad;if(hd.amount<=0)sH(player,undefined);else sH(player,hd);DB.sPo(player.id,fr);player.sendMessage("§a➕ Сохранено "+ad)}player.playSound("random.pop")}
+    else if(r.selection===CFG.pS+1){DB.sPo(player.id,[]);player.sendMessage("§c🗑 Очищено.");player.playSound("random.break")}
+    else{const si=r.selection-1,fr=DB.gPo(player.id),sl=fr[si];if(!sl){player.sendMessage("§7Пусто.");return}const gv=Math.min(sl.count,64);if(!gI(player,new ItemStack(sl.id,gv))){player.sendMessage("§cНет места в инвентаре!");return}sl.count-=gv;if(sl.count<=0)fr.splice(si,1);DB.sPo(player.id,fr);player.sendMessage("§aЗабрано "+gv+(sl.count>0?" (осталось: "+sl.count+")":""));player.playSound("random.pop")}
+  })
 }
 
-// ═══════════════════════════════════════════════════════
-// МОДУЛЬ 7: КАЗИНО
-// ═══════════════════════════════════════════════════════
-const CT = [{name:"Безопасный (+1)",bonus:1,chance:95,cost:5,breakChance:0},{name:"Обычный (+3)",bonus:3,chance:70,cost:15,breakChance:5},{name:"Рисковый (+7)",bonus:7,chance:45,cost:30,breakChance:15},{name:"Безумный (+15)",bonus:15,chance:20,cost:50,breakChance:35},{name:"Самоубийственный (+30)",bonus:30,chance:8,cost:80,breakChance:60}];
-world.beforeEvents.itemUse.subscribe(ev => { if (ev.itemStack?.typeId !== "enchantplus:upgrader") return; ev.cancel = true; system.run(() => { if (!canI(ev.source.id)) return; oC(ev.source); }); });
-function oC(player) {
-    const inv = player.getComponent("minecraft:inventory").container;
-    const us = player.selectedSlotIndex, slots = [], sn = [];
-    for (let i = 0; i < 36; i++) { if (i === us) continue; const it = inv.getItem(i); if (!it || it.typeId === "enchantplus:upgrader") continue; slots.push(i); sn.push("[" + i + "] " + it.typeId.replace("minecraft:", "").replace(/_/g, " ") + " §7(" + getItemValue(it.typeId) + ")"); }
-    if (!slots.length) { new MessageFormData().title("❌ Нет предметов").body("Положи предмет в инвентарь.").button1("Ок").button2("Закрыть").show(player); return; }
-    new ModalFormData().title("🎰 Апгрейдер-Казино").dropdown("Предмет:", sn, 0).show(player).then(r1 => {
-        if (r1.canceled) return;
-        const ts = slots[r1.formValues[0]], ti = inv.getItem(ts); if (!ti) return;
-        const val = getItemValue(ti.typeId);
-        new ModalFormData().title("🎯 Цель: " + ti.typeId.replace("minecraft:", "")).textField("Текущая: " + val + ". Введи целевую:", "25", String(Math.round(val * 2))).toggle("Крутить!", false).show(player).then(r2 => {
-            if (r2.canceled || !r2.formValues[1]) return;
-            const tv = parseFloat(r2.formValues[0]); if (!tv || tv <= val) { player.sendMessage("§cЦель должна быть выше!"); return; }
-            const ratio = tv / val, chance = Math.min(99, (1 / ratio) * 100);
-            spinW(player, chance, ti, ts, tv, val);
-        });
-    });
-}
-function spinW(player, chance, ti, ts, tv, cv) {
-    let tick = 0; const total = 40, ratio = (tv / cv).toFixed(1);
-    player.sendMessage("§e🎡 Крутим... Шанс: §f1 к " + ratio + " §e(" + chance.toFixed(2) + "%)"); player.playSound("note.harp");
-    const iv = system.runInterval(() => { tick++; if (tick % 3 === 0) try { player.playSound("random.click"); } catch {} const a = (tick / total) * Math.PI * 8; try { player.dimension.spawnParticle("minecraft:endrod", { x: player.location.x + Math.cos(a) * 1.5, y: player.location.y + 1.5, z: player.location.z + Math.sin(a) * 1.5 }); } catch {} if (tick >= total) { system.clearRun(iv); resW(player, chance, ti, ts, tv, cv); } }, 1);
-}
-function resW(player, chance, ti, ts, tv, cv) {
-    const roll = Math.random() * 100, success = roll < chance;
-    const inv = player.getComponent("minecraft:inventory").container;
-    if (success) { const ratio = tv / cv; player.sendMessage("§a§l✨ УСПЕХ! §aШанс 1 к " + ratio.toFixed(1)); player.playSound("random.levelup"); try { player.dimension.spawnParticle("minecraft:totem_particle", player.location); } catch {} const tid = Object.entries(MV).find(([_, v]) => Math.abs(v - tv) < 0.01)?.[0]; if (tid && tid !== ti.typeId) { inv.setItem(ts, new ItemStack(tid, ti.amount)); player.sendMessage("§aПолучен: " + tid.replace("minecraft:", "")); } else { const fresh = inv.getItem(ts); if (fresh) { fresh.amount = Math.min(fresh.maxAmount || 64, fresh.amount * Math.max(2, Math.round(ratio))); inv.setItem(ts, fresh); } player.sendMessage("§aКоличество увеличено!"); } }
-    else { inv.setItem(ts, undefined); player.sendMessage("§c§l💀 ПРОИГРЫШ! §cПредмет потерян."); player.playSound("random.anvil_break"); try { player.dimension.spawnParticle("minecraft:large_explosion", player.location); } catch {} }
-}
-
-// ═══════════════════════════════════════════════════════
-// МОДУЛЬ 8: БЫСТРАЯ ПЕЧЬ
-// ═══════════════════════════════════════════════════════
-const SR = {"minecraft:iron_ore":"minecraft:iron_ingot","minecraft:gold_ore":"minecraft:gold_ingot","minecraft:copper_ore":"minecraft:copper_ingot","minecraft:diamond_ore":"minecraft:diamond","minecraft:coal_ore":"minecraft:coal","minecraft:lapis_ore":"minecraft:lapis_lazuli","minecraft:redstone_ore":"minecraft:redstone","minecraft:emerald_ore":"minecraft:emerald","minecraft:nether_quartz_ore":"minecraft:quartz","minecraft:nether_gold_ore":"minecraft:gold_nugget","minecraft:ancient_debris":"minecraft:netherite_scrap","minecraft:raw_iron":"minecraft:iron_ingot","minecraft:raw_gold":"minecraft:gold_ingot","minecraft:raw_copper":"minecraft:copper_ingot","minecraft:sand":"minecraft:glass","minecraft:cobblestone":"minecraft:stone","minecraft:stone":"minecraft:smooth_stone","minecraft:clay_ball":"minecraft:brick","minecraft:clay":"minecraft:bricks","minecraft:oak_log":"minecraft:charcoal","minecraft:cactus":"minecraft:green_dye","minecraft:kelp":"minecraft:dried_kelp","minecraft:wet_sponge":"minecraft:sponge","minecraft:porkchop":"minecraft:cooked_porkchop","minecraft:beef":"minecraft:cooked_beef","minecraft:chicken":"minecraft:cooked_chicken","minecraft:mutton":"minecraft:cooked_mutton","minecraft:rabbit":"minecraft:cooked_rabbit","minecraft:cod":"minecraft:cooked_cod","minecraft:salmon":"minecraft:cooked_salmon","minecraft:potato":"minecraft:baked_potato"};
-const FV = {"minecraft:coal":8,"minecraft:charcoal":8,"minecraft:coal_block":80,"minecraft:oak_log":1.5,"minecraft:oak_planks":1.5,"minecraft:stick":0.5,"minecraft:blaze_rod":12,"minecraft:lava_bucket":100,"minecraft:dried_kelp_block":20,"minecraft:bamboo":0.25,"minecraft:scaffolding":0.25};
-const aF = new Map();
-world.beforeEvents.playerInteractWithBlock.subscribe(ev => {
-    if (ev.block.typeId !== "enchantplus:fast_furnace" || !ev.isFirstEvent) return;
-    ev.cancel = true;
-    const block = ev.block, key = block.x + "," + block.y + "," + block.z;
-    system.run(() => {
-        if (!canI(ev.player.id)) return;
-        if (aF.has(key)) { new ActionFormData().title("🔥 Быстрая Печь").body("§aПечь работает!\n§7Автопереплавка каждые " + (CONFIG.fastSmeltTicks / 20).toFixed(1) + " сек.").button1("Остановить").button2("Закрыть").show(ev.player).then(r => { if (!r.canceled && r.selection === 0) { system.clearRun(aF.get(key)); aF.delete(key); ev.player.sendMessage("§eПечь остановлена."); } }); return; }
-        new ActionFormData().title("🔥 Быстрая Печь").body("§eЗапустить автопереплавку?\n§7Переплавка каждые " + (CONFIG.fastSmeltTicks / 20).toFixed(1) + " сек.\n§7Требуется топливо в нижнем слоте.").button1("🔥 Запустить").button2("Закрыть").show(ev.player).then(r => {
-            if (r.canceled || r.selection !== 0) return;
-            const iv = system.runInterval(() => { try { const cont = block.getComponent("minecraft:inventory")?.container; if (!cont) { system.clearRun(iv); aF.delete(key); return; } const input = cont.getItem(0), fuel = cont.getItem(1); if (!input || !fuel) return; const rid = SR[input.typeId]; if (!rid) return; const fv = FV[fuel.typeId] || 0; if (fv <= 0) return; input.amount--; if (input.amount <= 0) cont.setItem(0, undefined); else cont.setItem(0, input); fuel.amount--; if (fuel.amount <= 0) cont.setItem(1, undefined); else cont.setItem(1, fuel); const res = new ItemStack(rid, 1); let placed = false; for (let i = 2; i < cont.size; i++) { const ex = cont.getItem(i); if (ex && ex.typeId === rid && ex.amount < (ex.maxAmount || 64)) { ex.amount++; cont.setItem(i, ex); placed = true; break; } } if (!placed) { for (let i = 2; i < cont.size; i++) { if (!cont.getItem(i)) { cont.setItem(i, res); placed = true; break; } } } } catch { system.clearRun(iv); aF.delete(key); } }, CONFIG.fastSmeltTicks);
-            aF.set(key, iv); ev.player.sendMessage("§a🔥 Быстрая печь запущена!"); ev.player.playSound("block.furnace.fire_crackle");
-        });
-    });
+// ═══ COIN LOOT ═══
+const CL={ct:["minecraft:chest","minecraft:trapped_chest","minecraft:barrel","minecraft:shulker_box"],cn:[{id:"ep:coin_1",w:60,mn:1,mx:40},{id:"ep:coin_5",w:30,mn:1,mx:20},{id:"ep:coin_10",w:10,mn:1,mx:8}]};
+world.afterEvents.playerInteractWithBlock.subscribe(ev=>{
+  if(!CL.ct.includes(ev.block.typeId))return;const b=ev.block;
+  if(DB.iLt(b.x,b.y,b.z))return;DB.mLt(b.x,b.y,b.z);
+  if(Math.random()>CFG.coinC)return;
+  const ct=b.getComponent("minecraft:inventory")?.container;if(!ct)return;
+  const tw=CL.cn.reduce((s,c)=>s+c.w,0);let rl=Math.random()*tw,sel=CL.cn[0];
+  for(const c of CL.cn){rl-=c.w;if(rl<=0){sel=c;break}}
+  const am=Math.floor(Math.random()*(sel.mx-sel.mn+1))+sel.mn;
+  const em=[];for(let i=0;i<ct.size;i++)if(!ct.getItem(i))em.push(i);
+  if(em.length)try{ct.setItem(em[Math.floor(Math.random()*em.length)],new ItemStack(sel.id,am))}catch(e){console.error("[EP2] loot: "+e.message)}
 });
 
-// ═══════════════════════════════════════════════════════
-// МОДУЛЬ 9: СУМКА
-// ═══════════════════════════════════════════════════════
-world.beforeEvents.itemUse.subscribe(ev => { if (ev.itemStack?.typeId !== "enchantplus:storage_pouch") return; ev.cancel = true; system.run(() => { if (!canI(ev.source.id)) return; oP(ev.source); }); });
-function oP(player) {
-    const data = Storage.getPouch(player.id);
-    const btns = ["§a➕ Положить предмет из руки"];
-    for (let i = 0; i < CONFIG.pouchMaxSlots; i++) { const s = data[i]; btns.push(s ? "§e[" + s.id.replace("minecraft:", "") + "] x" + s.count : "§7[Пусто " + (i + 1) + "]"); }
-    btns.push("§c🗑 Очистить всё");
-    new ActionFormData().title("🎒 Сумка Хранения").body("§75 слотов × 1024 предмета\n§7Persistent хранение").buttons(btns).show(player).then(r => {
-        if (r.canceled) return;
-        if (r.selection === 0) { const held = gH(player); if (!held || held.typeId === "enchantplus:storage_pouch") { player.sendMessage("§cВозьми предмет (не сумку)."); return; } const fresh = Storage.getPouch(player.id); const existing = fresh.find(s => s.id === held.typeId); if (existing) { const space = CONFIG.pouchMaxStack - existing.count; if (space <= 0) { player.sendMessage("§cСтак полон (1024)."); return; } const add = Math.min(held.amount, space); existing.count += add; held.amount -= add; if (held.amount <= 0) sH(player, undefined); else sH(player, held); Storage.savePouch(player.id, fresh); player.sendMessage("§a➕ +" + add + "x " + held.typeId.replace("minecraft:", "") + " (всего: " + existing.count + ")"); } else { if (fresh.length >= CONFIG.pouchMaxSlots) { player.sendMessage("§cВсе 5 слотов заняты."); return; } const add = Math.min(held.amount, CONFIG.pouchMaxStack); fresh.push({ id: held.typeId, count: add }); held.amount -= add; if (held.amount <= 0) sH(player, undefined); else sH(player, held); Storage.savePouch(player.id, fresh); player.sendMessage("§a➕ Сохранено " + add + "x " + held.typeId.replace("minecraft:", "")); } player.playSound("random.pop"); }
-        else if (r.selection === CONFIG.pouchMaxSlots + 1) { Storage.savePouch(player.id, []); player.sendMessage("§c🗑 Сумка очищена."); player.playSound("random.break"); }
-        else { const si = r.selection - 1; const fresh = Storage.getPouch(player.id); const slot = fresh[si]; if (!slot) { player.sendMessage("§7Пусто."); return; } const give = Math.min(slot.count, 64); if (!gI(player, new ItemStack(slot.id, give))) { player.sendMessage("§cНет места в инвентаре!"); return; } slot.count -= give; if (slot.count <= 0) fresh.splice(si, 1); Storage.savePouch(player.id, fresh); player.sendMessage("§aЗабрано " + give + "x " + slot.id.replace("minecraft:", "") + (slot.count > 0 ? " (осталось: " + slot.count + ")" : "")); player.playSound("random.pop"); }
-    });
-}
+// ═══ COMBAT ═══
+world.afterEvents.entityHitEntity.subscribe(ev=>{try{const a=ev.damagingEntity,v=ev.hitEntity;if(!(a instanceof Player))return;const it=gH(a);if(!it)return;const up=rU(it);let bn=0;if(up.sharpness)bn+=up.sharpness*CFG.sharp;const fm=v.getComponent("minecraft:type_family");if(up.smite&&fm?.hasTypeFamily("undead"))bn+=up.smite*CFG.smite;if(up.bane_of_arthropods&&fm?.hasTypeFamily("arthropod"))bn+=up.bane_of_arthropods*CFG.bane;if(bn>0&&v.getComponent("minecraft:health"))v.applyDamage(bn,{cause:EntityDamageCause.magic,damagingEntity:a});if(up.fire_aspect)try{v.setOnFire(Math.min(up.fire_aspect*CFG.fireS,200),true)}catch{}if(up.knockback){const dx=v.location.x-a.location.x,dz=v.location.z-a.location.z,ln=Math.hypot(dx,dz)||1,k=Math.min(.2+up.knockback*CFG.kbP,2.5);try{v.applyImpulse({x:(dx/ln)*k,y:.3,z:(dz/ln)*k})}catch{}}if(up.aoe){const lv=Math.min(up.aoe,3),rd=CFG.aoeR[lv],dm=(8+bn)*CFG.aoeM+lv*2;for(const e of v.dimension.getEntities({location:v.location,maxDistance:rd,excludeTypes:["player"]}))if(e.id!==v.id&&e.id!==a.id&&e.getComponent("minecraft:health"))try{e.applyDamage(dm,{cause:EntityDamageCause.magic,damagingEntity:a})}catch{}}}catch(e){console.error("[EP2] hit: "+e.message)}});
+world.afterEvents.entityHurt.subscribe(ev=>{try{const h=ev.hurtEntity;if(!(h instanceof Player))return;const eq=h.getComponent("minecraft:equippable");if(!eq)return;let pr=0,th=0;for(const sl of[EquipmentSlot.Head,EquipmentSlot.Chest,EquipmentSlot.Legs,EquipmentSlot.Feet]){const p=eq.getEquipment(sl);if(!p)continue;const u=rU(p);pr+=u.protection??0;th=Math.max(th,u.thorns??0)}if(pr>0){const rd=Math.min(CFG.protC,pr*CFG.protP),rf=ev.damage*rd,hp=h.getComponent("minecraft:health");if(hp&&hp.currentValue>0)hp.setCurrentValue(Math.min(hp.effectiveMax,hp.currentValue+rf))}if(th>0){const sr=ev.damageSource.damagingEntity;if(sr&&sr.id!==h.id&&sr.getComponent("minecraft:health"))sr.applyDamage(th*CFG.thorns,{cause:EntityDamageCause.magic,damagingEntity:h})}}catch(e){console.error("[EP2] hurt: "+e.message)}});
 
-// ═══════════════════════════════════════════════════════
-// МОДУЛЬ 10: МОНЕТЫ
-// ═══════════════════════════════════════════════════════
-const CL = { containers: ["minecraft:chest","minecraft:trapped_chest","minecraft:barrel","minecraft:shulker_box"], coins: [{ id: "enchantplus:coin_1", w: 60, min: 1, max: 40 }, { id: "enchantplus:coin_5", w: 30, min: 1, max: 20 }, { id: "enchantplus:coin_10", w: 10, min: 1, max: 8 }] };
-world.afterEvents.playerInteractWithBlock.subscribe(ev => {
-    if (!CL.containers.includes(ev.block.typeId)) return;
-    const b = ev.block; if (Storage.isLooted(b.x, b.y, b.z)) return; Storage.markLooted(b.x, b.y, b.z);
-    if (Math.random() > CONFIG.coinLootChance) return;
-    const cont = b.getComponent("minecraft:inventory")?.container; if (!cont) return;
-    const tw = CL.coins.reduce((s, c) => s + c.w, 0); let roll = Math.random() * tw, sel = CL.coins[0];
-    for (const c of CL.coins) { roll -= c.w; if (roll <= 0) { sel = c; break; } }
-    const amt = Math.floor(Math.random() * (sel.max - sel.min + 1)) + sel.min;
-    const empties = []; for (let i = 0; i < cont.size; i++) if (!cont.getItem(i)) empties.push(i);
-    if (empties.length) { try { cont.setItem(empties[Math.floor(Math.random() * empties.length)], new ItemStack(sel.id, amt)); } catch {} }
-});
-
-// ═══════════════════════════════════════════════════════
-// МОДУЛЬ 11: БОЕВАЯ ЛОГИКА
-// ═══════════════════════════════════════════════════════
-world.afterEvents.entityHitEntity.subscribe(ev => { try { const a = ev.damagingEntity, v = ev.hitEntity; if (!(a instanceof Player)) return; const item = gH(a); if (!item) return; const up = rU(item); let bonus = 0; if (up.sharpness) bonus += up.sharpness * CONFIG.sharpnessPerLevel; const fam = v.getComponent("minecraft:type_family"); if (up.smite && fam?.hasTypeFamily("undead")) bonus += up.smite * CONFIG.smitePerLevel; if (up.bane_of_arthropods && fam?.hasTypeFamily("arthropod")) bonus += up.bane_of_arthropods * CONFIG.banePerLevel; if (bonus > 0 && v.getComponent("minecraft:health")) v.applyDamage(bonus, { cause: EntityDamageCause.magic, damagingEntity: a }); if (up.fire_aspect) try { v.setOnFire(Math.min(up.fire_aspect * CONFIG.fireAspectSeconds, 200), true); } catch {} if (up.knockback) { const dx = v.location.x - a.location.x, dz = v.location.z - a.location.z; const len = Math.hypot(dx, dz) || 1, k = Math.min(0.2 + up.knockback * CONFIG.knockbackPerLevel, 2.5); try { v.applyImpulse({ x: (dx / len) * k, y: 0.3, z: (dz / len) * k }); } catch {} } if (up.aoe) { const lvl = Math.min(up.aoe, 3), r = CONFIG.aoeRadius[lvl]; const dmg = (8 + bonus) * CONFIG.aoeDamageMult + lvl * 2; for (const e of v.dimension.getEntities({ location: v.location, maxDistance: r, excludeTypes: ["player"] })) { if (e.id !== v.id && e.id !== a.id && e.getComponent("minecraft:health")) try { e.applyDamage(dmg, { cause: EntityDamageCause.magic, damagingEntity: a }); } catch {} } } } catch {} });
-world.afterEvents.entityHurt.subscribe(ev => { try { const hurt = ev.hurtEntity; if (!(hurt instanceof Player)) return; const eq = hurt.getComponent("minecraft:equippable"); if (!eq) return; let prot = 0, thorns = 0; for (const slot of [EquipmentSlot.Head, EquipmentSlot.Chest, EquipmentSlot.Legs, EquipmentSlot.Feet]) { const p = eq.getEquipment(slot); if (!p) continue; const u = rU(p); prot += u.protection ?? 0; thorns = Math.max(thorns, u.thorns ?? 0); } if (prot > 0) { const red = Math.min(CONFIG.protectionCap, prot * CONFIG.protectionPerLevel); const refund = ev.damage * red; const hp = hurt.getComponent("minecraft:health"); if (hp && hp.currentValue > 0) hp.setCurrentValue(Math.min(hp.effectiveMax, hp.currentValue + refund)); } if (thorns > 0) { const src = ev.damageSource.damagingEntity; if (src && src.id !== hurt.id && src.getComponent("minecraft:health")) src.applyDamage(thorns * CONFIG.thornsPerLevel, { cause: EntityDamageCause.magic, damagingEntity: hurt }); } } catch {} });
-
-// ═══════════════════════════════════════════════════════
-// МОДУЛЬ 12: КОМАНДА
-// ═══════════════════════════════════════════════════════
-world.beforeEvents.chatSend.subscribe(ev => { if (!ev.message.startsWith("!price ")) return; ev.cancel = true; const id = ev.message.slice(7).trim(); const full = id.includes(":") ? id : "minecraft:" + id; system.run(() => { try { ev.sender.sendMessage("§e" + full + " §f= §a" + getItemValue(full) + " §7монет"); } catch {} }); });
+// ═══ CMD ═══
+world.beforeEvents.chatSend.subscribe(ev=>{if(!ev.message.startsWith("!price "))return;ev.cancel=true;const id=ev.message.slice(7).trim(),full=id.includes(":")?id:"minecraft:"+id;system.run(()=>{try{ev.sender.sendMessage("§e"+full+" §f= §a"+gV(full)+" §7монет")}catch{}})});
 </script>
 
-<!-- ==================== ZIP BUILDER (FIXED) ==================== -->
+<!-- ====== ZIP + PNG GENERATOR ====== -->
 <script>
-const crcT=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0;}return t;})();
-function crc32(b){let c=0xFFFFFFFF;for(let i=0;i<b.length;i++)c=crcT[(c^b[i])&0xFF]^(c>>>8);return(c^0xFFFFFFFF)>>>0;}
-
-function makeZip(files){
-  const enc=new TextEncoder(),chunks=[],central=[];let off=0;
-  // DOS date: 2026-12-11
-  const dd=((2026-1980)<<9)|(12<<5)|11;
-  
-  for(const f of files){
-    const nm=enc.encode(f.name),dt=f.data,cr=crc32(dt);
-    // Local file header (30 bytes + name + data)
-    const lh=new ArrayBuffer(30);
-    const lv=new DataView(lh);
-    lv.setUint32(0,0x04034b50,true);  // signature
-    lv.setUint16(4,20,true);          // version needed
-    lv.setUint16(6,0,true);           // flags
-    lv.setUint16(8,0,true);           // compression (store)
-    lv.setUint16(10,0,true);          // mod time
-    lv.setUint16(12,dd,true);         // mod date
-    lv.setUint32(14,cr,true);         // crc32
-    lv.setUint32(18,dt.length,true);  // compressed size
-    lv.setUint32(22,dt.length,true);  // uncompressed size
-    lv.setUint16(26,nm.length,true);  // filename length
-    lv.setUint16(28,0,true);          // extra field length
-    
-    chunks.push(new Uint8Array(lh),nm,dt);
-    
-    // Central directory entry (46 bytes + name)
-    const ch=new ArrayBuffer(46);
-    const cv=new DataView(ch);
-    cv.setUint32(0,0x02014b50,true);  // signature
-    cv.setUint16(4,20,true);          // version made by
-    cv.setUint16(6,20,true);          // version needed
-    cv.setUint16(8,0,true);           // flags
-    cv.setUint16(10,0,true);          // compression
-    cv.setUint16(12,0,true);          // mod time
-    cv.setUint16(14,dd,true);         // mod date
-    cv.setUint32(16,cr,true);         // crc32
-    cv.setUint32(20,dt.length,true);  // compressed size
-    cv.setUint32(24,dt.length,true);  // uncompressed size
-    cv.setUint16(28,nm.length,true);  // filename length
-    cv.setUint16(30,0,true);          // extra field length
-    cv.setUint16(32,0,true);          // comment length
-    cv.setUint16(34,0,true);          // disk number start
-    cv.setUint16(36,0,true);          // internal attrs
-    cv.setUint32(38,0,true);          // external attrs
-    cv.setUint32(42,off,true);        // local header offset
-    
-    central.push(new Uint8Array(ch),nm);
-    off+=30+nm.length+dt.length;
-  }
-  
-  let cs=0;for(const c of central)cs+=c.length;
-  
-  // End of central directory (22 bytes)
-  const eo=new ArrayBuffer(22);
-  const ev=new DataView(eo);
-  ev.setUint32(0,0x06054b50,true);   // signature
-  ev.setUint16(4,0,true);             // disk number
-  ev.setUint16(6,0,true);             // disk with CD
-  ev.setUint16(8,files.length,true);  // entries on this disk
-  ev.setUint16(10,files.length,true); // total entries
-  ev.setUint32(12,cs,true);           // CD size
-  ev.setUint32(16,off,true);          // CD offset
-  ev.setUint16(20,0,true);            // comment length
-  
-  return new Blob([...chunks,...central,new Uint8Array(eo)],{type:"application/octet-stream"});
+function mkPNG(r,g,b){
+  const sg=new Uint8Array([137,80,78,71,13,10,26,10]);
+  const ih=new Uint8Array(13);const iv=new DataView(ih.buffer);
+  iv.setUint32(0,16,true);iv.setUint32(4,16,true);ih[8]=8;ih[9]=6;
+  const rw=new Uint8Array(1+64);rw[0]=0;for(let x=0;x<16;x++){rw[1+x*4]=r;rw[2+x*4]=g;rw[3+x*4]=b;rw[4+x*4]=255}
+  const raw=new Uint8Array(16*rw.length);for(let y=0;y<16;y++)raw.set(rw,y*rw.length);
+  const zl=new Uint8Array(2+5+raw.length+4);zl[0]=0x78;zl[1]=0x01;zl[2]=0x01;
+  const ln=raw.length;zl[3]=ln&0xFF;zl[4]=(ln>>8)&0xFF;zl[5]=(~ln)&0xFF;zl[6]=((~ln)>>8)&0xFF;
+  zl.set(raw,7);let ad=1;for(let i=0;i<raw.length;i++)ad=(ad+raw[i])%65521;
+  new DataView(zl.buffer).setUint32(7+raw.length,ad,false);
+  function ck(tp,dt){const l=new Uint8Array(4);new DataView(l.buffer).setUint32(0,dt.length,false);const t=new Uint8Array(4);new DataView(t.buffer).setUint32(0,tp,false);const ci=new Uint8Array(4+dt.length);ci.set(t,0);ci.set(dt,4);const cr=crc32(ci);const cb=new Uint8Array(4);new DataView(cb.buffer).setUint32(0,cr,false);const out=new Uint8Array(12+dt.length);out.set(l,0);out.set(t,4);out.set(dt,8);out.set(cb,8+dt.length);return out}
+  const ic=ck(0x49484452,ih),id=ck(0x49444154,zl),ie=ck(0x49454E44,new Uint8Array(0));
+  const res=new Uint8Array(sg.length+ic.length+id.length+ie.length);let o=0;
+  res.set(sg,o);o+=sg.length;res.set(ic,o);o+=ic.length;res.set(id,o);o+=id.length;res.set(ie,o);return res
 }
-
+const cT=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+function crc32(b){let c=0xFFFFFFFF;for(let i=0;i<b.length;i++)c=cT[(c^b[i])&0xFF]^(c>>>8);return(c^0xFFFFFFFF)>>>0}
+function mkZip(files){
+  const ch=[],cd=[];let off=0;const dd=((2026-1980)<<9)|(12<<5)|11;
+  for(const f of files){const nm=new TextEncoder().encode(f.name),dt=f.data,cr=crc32(dt);
+    const lh=new DataView(new ArrayBuffer(30));lh.setUint32(0,0x04034b50,true);lh.setUint16(4,20,true);lh.setUint16(8,0,true);lh.setUint16(10,0,true);lh.setUint16(12,dd,true);lh.setUint32(14,cr,true);lh.setUint32(18,dt.length,true);lh.setUint32(22,dt.length,true);lh.setUint16(26,nm.length,true);
+    ch.push(new Uint8Array(lh.buffer),nm,dt);
+    const ce=new DataView(new ArrayBuffer(46));ce.setUint32(0,0x02014b50,true);ce.setUint16(4,20,true);ce.setUint16(6,20,true);ce.setUint16(10,0,true);ce.setUint16(12,dd,true);ce.setUint32(16,cr,true);ce.setUint32(20,dt.length,true);ce.setUint32(24,dt.length,true);ce.setUint16(28,nm.length,true);ce.setUint32(42,off,true);
+    cd.push(new Uint8Array(ce.buffer),nm);off+=30+nm.length+dt.length}
+  let cs=0;for(const c of cd)cs+=c.length;
+  const eo=new DataView(new ArrayBuffer(22));eo.setUint32(0,0x06054b50,true);eo.setUint16(8,files.length,true);eo.setUint16(10,files.length,true);eo.setUint32(12,cs,true);eo.setUint32(16,off,true);
+  return new Blob([...ch,...cd,new Uint8Array(eo.buffer)],{type:"application/octet-stream"})
+}
 document.getElementById("dl").addEventListener("click",()=>{
-  const st=document.getElementById("status");
+  const st=document.getElementById("s");
   try{
     const enc=new TextEncoder();
-    // ВАЖНО: имена файлов БЕЗ ведущих папок — плоская структура!
+    const tU=mkPNG(168,85,247),t1=mkPNG(234,179,8),t5=mkPNG(59,130,246),t10=mkPNG(192,38,211),tP=mkPNG(245,158,11),pI=mkPNG(99,102,241);
     const files=[
-      {name:"manifest.json",data:enc.encode(document.getElementById("manifest").textContent.trim())},
-      {name:"scripts/main.js",data:enc.encode(document.getElementById("mainjs").textContent.trim())},
-      {name:"items/upgrader.json",data:enc.encode(document.getElementById("item_upgrader").textContent.trim())},
-      {name:"items/coin_1.json",data:enc.encode(document.getElementById("item_coin1").textContent.trim())},
-      {name:"items/coin_5.json",data:enc.encode(document.getElementById("item_coin5").textContent.trim())},
-      {name:"items/coin_10.json",data:enc.encode(document.getElementById("item_coin10").textContent.trim())},
-      {name:"items/storage_pouch.json",data:enc.encode(document.getElementById("item_pouch").textContent.trim())},
-      {name:"blocks/fast_furnace.json",data:enc.encode(document.getElementById("block_fast_furnace").textContent.trim())},
-      {name:"textures/item_texture.json",data:enc.encode(document.getElementById("item_texture").textContent.trim())}
+      {name:"manifest.json",data:enc.encode(document.getElementById("bp").textContent.trim())},
+      {name:"pack_icon.png",data:pI},
+      {name:"scripts/main.js",data:enc.encode(document.getElementById("js").textContent.trim())},
+      {name:"items/upgrader.json",data:enc.encode(document.getElementById("i_upg").textContent.trim())},
+      {name:"items/coin_1.json",data:enc.encode(document.getElementById("i_c1").textContent.trim())},
+      {name:"items/coin_5.json",data:enc.encode(document.getElementById("i_c5").textContent.trim())},
+      {name:"items/coin_10.json",data:enc.encode(document.getElementById("i_c10").textContent.trim())},
+      {name:"items/pouch.json",data:enc.encode(document.getElementById("i_pou").textContent.trim())},
+      {name:"blocks/fast_furnace.json",data:enc.encode(document.getElementById("b_ff").textContent.trim())},
+      {name:"RP/manifest.json",data:enc.encode(document.getElementById("rp").textContent.trim())},
+      {name:"RP/pack_icon.png",data:pI},
+      {name:"RP/textures/item_texture.json",data:enc.encode(document.getElementById("itex").textContent.trim())},
+      {name:"RP/textures/items/upgrader.png",data:tU},
+      {name:"RP/textures/items/coin1.png",data:t1},
+      {name:"RP/textures/items/coin5.png",data:t5},
+      {name:"RP/textures/items/coin10.png",data:t10},
+      {name:"RP/textures/items/pouch.png",data:tP}
     ];
-    
-    const blob=makeZip(files);
-    
-    // Проверка размера
-    if(blob.size<500){throw new Error("Файл слишком маленький ("+blob.size+" байт). Что-то пошло не так.");}
-    
-    const url=URL.createObjectURL(blob);
-    const a=document.createElement("a");
-    a.href=url;
-    a.download="Лучший_мод_1.mcpack";
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
+    const blob=mkZip(files);
+    if(blob.size<1000)throw new Error("Файл слишком мал ("+blob.size+"b)");
+    const url=URL.createObjectURL(blob),a=document.createElement("a");
+    a.href=url;a.download="Лучший_мод_2.mcpack";document.body.appendChild(a);a.click();document.body.removeChild(a);
     setTimeout(()=>URL.revokeObjectURL(url),5000);
-    
-    st.className="ok";
-    st.textContent="✅ Скачано: Лучший_мод_1.mcpack ("+Math.round(blob.size/1024)+"KB). Тапни по файлу → Minecraft.";
-  }catch(e){
-    st.className="err";
-    st.textContent="❌ Ошибка: "+e.message;
-  }
+    st.className="ok";st.textContent="✅ Скачано ("+Math.round(blob.size/1024)+"KB). Тапни → Minecraft.";
+  }catch(e){st.className="er";st.textContent="❌ "+e.message}
 });
 </script>
 </body>
